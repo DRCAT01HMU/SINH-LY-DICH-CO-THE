@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic Tĩnh: Sinh Lý Các Dịch Cơ Thể</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            background-image: radial-gradient(#dbe1e8 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 350px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 280px;
+            }
+        }
+        .kpi-card {
+            background: linear-gradient(145deg, #ffffff, #f9fafb);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e5e7eb;
+        }
+        .kpi-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .kpi-value {
+            font-size: 2.75rem;
+            font-weight: 900;
+            color: #00A6A6;
+        }
+        .kpi-label {
+            font-size: 1rem;
+            color: #4A5568;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+        .section-card {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+            border: 1px solid #e5e7eb;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .section-card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #A63446, #772D8B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .flow-item {
+            transition: all 0.3s ease;
+        }
+        .flow-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(119, 45, 139, 0.2);
+        }
+        .icon {
+            font-size: 2rem;
+            margin-right: 0.75rem;
+            opacity: 0.7;
+        }
+        .accordion-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            background: linear-gradient(45deg, #772D8B, #A63446);
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .accordion-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, margin-top 0.5s ease-in-out;
+            border-left: 3px solid #772D8B;
+            padding-left: 1rem;
+        }
+        .accordion-content.show {
+            max-height: 1000px; /* Large enough to fit content */
+            margin-top: 1.5rem;
+        }
+        .generated-content h3 { font-size: 1.25rem; font-weight: 700; margin-top: 1rem; margin-bottom: 0.5rem; color: #A63446; }
+        .generated-content ul { list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1rem; padding-left: 1rem;}
+        .generated-content strong { color: #772D8B; }
+        .generated-content p { margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-16 section-card is-visible">
+            <h1 class="text-4xl md:text-6xl font-black text-[#772D8B] mb-3 tracking-tight">Hành Trình Của Dịch Cơ Thể</h1>
+            <p class="text-lg text-gray-600 max-w-3xl mx-auto">Khám phá sự phân bố, di chuyển và vai trò của các chất lỏng thiết yếu duy trì sự sống.</p>
+        </header>
+
+        <main>
+            <section class="section-card">
+                <h2 class="section-title flex items-center justify-center"><span class="icon">💧</span>Phần 1: Đại Dương Bên Trong Cơ Thể</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Cơ thể chúng ta phần lớn được cấu tạo từ nước. Ở một người đàn ông trưởng thành 70kg, nước chiếm khoảng 42 lít. Lượng dịch này được phân chia thành các khoang riêng biệt, mỗi khoang có một vai trò sống còn.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="kpi-card"><div class="kpi-value">60%</div><div class="kpi-label">Trọng lượng cơ thể là nước</div></div>
+                    <div class="chart-container"><canvas id="bodyFluidDistributionChart"></canvas></div>
+                    <div class="md:col-span-2 text-center text-gray-600 mt-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                        <p><strong>Dịch nội bào</strong> (28L) là dịch bên trong hàng tỷ tế bào, trong khi <strong>dịch ngoại bào</strong> (14L) là môi trường bên ngoài, bao gồm dịch kẽ và huyết tương. Sự cân bằng giữa các khoang này là tối quan trọng.</p>
+                    </div>
+                </div>
+                <div class="text-center mt-6">
+                    <button class="accordion-btn" onclick="toggleAccordion(this)">✨ Xem Ý Nghĩa Lâm Sàng</button>
+                    <div class="accordion-content text-left generated-content">
+                        <h3>Rối loạn phân bố dịch</h3>
+                        <p>Sự cân bằng dịch là nền tảng của nội môi. Rối loạn có thể dẫn đến các tình trạng nguy hiểm.</p>
+                        <ul>
+                            <li><strong>Mất nước:</strong> Thường do tiêu chảy, nôn, sốt cao. Dẫn đến giảm thể tích tuần hoàn, có thể gây tụt huyết áp và sốc. Nếu mất nước ưu trương, nước sẽ di chuyển từ nội bào ra, gây teo tế bào, đặc biệt nguy hiểm cho tế bào não.</li>
+                            <li><strong>Thừa dịch (Phù):</strong> Dịch tích tụ quá mức trong khoang kẽ. Nguyên nhân thường gặp là suy tim (tăng áp lực thủy tĩnh), suy thận (giảm bài tiết dịch), hoặc suy dinh dưỡng/xơ gan (giảm áp lực keo).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="section-card">
+                <h2 class="section-title flex items-center justify-center"><span class="icon">🩸</span>Phần 2: Sông Ngòi Của Sự Sống - Huyết Tương</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Huyết tương là thành phần lỏng của máu. Thành phần của nó, đặc biệt là protein, quyết định nhiều chức năng sinh lý quan trọng, từ việc giữ nước trong lòng mạch đến vận chuyển các chất dinh dưỡng.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="chart-container"><canvas id="ionCompositionChart"></canvas></div>
+                    <div class="chart-container"><canvas id="plasmaProteinChart"></canvas></div>
+                </div>
+                <div class="text-center mt-6">
+                    <button class="accordion-btn" onclick="toggleAccordion(this)">✨ Xem Ý Nghĩa Lâm Sàng</button>
+                    <div class="accordion-content text-left generated-content">
+                        <h3>Vai trò của Albumin và Áp suất keo</h3>
+                        <p>Albumin, do gan sản xuất, là protein chính tạo ra <strong>áp suất keo</strong>, lực hút giữ nước ở lại trong lòng mạch. Giảm albumin máu là nguyên nhân chính gây phù trong nhiều bệnh lý.</p>
+                        <ul>
+                            <li><strong>Hội chứng thận hư:</strong> Màng lọc cầu thận bị tổn thương làm mất một lượng lớn albumin qua nước tiểu. Hậu quả là giảm áp suất keo, nước thoát ra khoang kẽ gây phù toàn thân.</li>
+                            <li><strong>Xơ gan:</strong> Gan bị xơ làm giảm khả năng tổng hợp albumin. Đồng thời, xơ gan gây tăng áp lực tĩnh mạch cửa, làm tăng áp lực thủy tĩnh mao mạch. Cả hai cơ chế này cùng gây ra phù và cổ trướng.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <h2 class="section-title flex items-center justify-center"><span class="icon">⇄</span>Phần 3: Cuộc Trao Đổi Vĩ Đại Tại Mao Mạch</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Tại các mao mạch, sự cân bằng động giữa các lực Starling đảm bảo các mô nhận được dinh dưỡng và loại bỏ chất thải.</p>
+                <div class="relative p-6 rounded-lg bg-gray-50 border border-gray-200">
+                    <div class="absolute top-1/2 left-0 right-0 h-16 bg-gradient-to-r from-red-100 to-blue-100 rounded-full transform -translate-y-1/2"></div>
+                    <div class="relative flex flex-col md:flex-row justify-between items-center text-center z-10">
+                        <div class="w-full md:w-5/12 p-4 bg-white/70 backdrop-blur-sm rounded-xl shadow-md border"><h3 class="text-xl font-bold text-[#A63446] mb-2">Đầu Tiểu Động Mạch: Lọc</h3><p class="text-sm text-gray-600 mb-4">Áp suất thủy tĩnh cao đẩy dịch ra.</p><div class="mt-4 p-3 bg-[#A63446] text-white rounded-lg shadow-lg"><p class="font-bold text-lg">Áp Suất Lọc Thực = 13 mmHg</p></div></div>
+                        <div class="w-full md:w-2/12 flex flex-col justify-center items-center my-4 md:my-0 p-4 bg-white/70 backdrop-blur-sm rounded-xl shadow-md border"><div class="text-lg font-bold text-[#772D8B]">Kết quả</div><div class="text-3xl font-black text-[#F28F3B]">→</div><div class="text-sm text-gray-600">Dịch lọc ròng</div></div>
+                        <div class="w-full md:w-5/12 p-4 bg-white/70 backdrop-blur-sm rounded-xl shadow-md border"><h3 class="text-xl font-bold text-[#772D8B] mb-2">Đầu Tiểu Tĩnh Mạch: Tái Hấp Thu</h3><p class="text-sm text-gray-600 mb-4">Áp suất keo ưu thế hút dịch vào.</p><div class="mt-4 p-3 bg-[#772D8B] text-white rounded-lg shadow-lg"><p class="font-bold text-lg">Áp Suất Tái Hấp Thu Thực = 7 mmHg</p></div></div>
+                    </div>
+                </div>
+                 <div class="text-center mt-6">
+                    <button class="accordion-btn" onclick="toggleAccordion(this)">✨ Xem Ý Nghĩa Lâm Sàng</button>
+                    <div class="accordion-content text-left generated-content">
+                        <h3>Mất cân bằng các lực Starling và Phù</h3>
+                        <p>Phù xảy ra khi quá trình lọc dịch ra khỏi mao mạch vượt xa khả năng tái hấp thu và dẫn lưu của hệ bạch huyết.</p>
+                        <ul>
+                            <li><strong>Suy tim:</strong> Tim bơm máu không hiệu quả, gây ứ máu ở tĩnh mạch. Điều này làm <strong>tăng áp lực thủy tĩnh mao mạch</strong>, lực đẩy dịch ra ngoài tăng lên, gây phù (phù phổi trong suy tim trái, phù ngoại biên trong suy tim phải).</li>
+                            <li><strong>Suy dinh dưỡng (Kwashiorkor):</strong> Thiếu protein dẫn đến gan không tổng hợp đủ albumin. Hậu quả là <strong>giảm áp suất keo huyết tương</strong>, lực giữ nước trong lòng mạch yếu đi, gây phù toàn thân.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <h2 class="section-title flex items-center justify-center"><span class="icon">🛡️</span>Phần 4: Người Hùng Thầm Lặng - Hệ Bạch Huyết</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Hệ bạch huyết đóng vai trò thiết yếu là thu gom lượng dịch và protein "thừa" mà mao mạch không tái hấp thu hết, ngăn ngừa tình trạng phù nề.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center mb-8">
+                    <div class="kpi-card"><div class="kpi-value">120</div><div class="kpi-label">ml/giờ - Lưu lượng bạch huyết</div></div>
+                    <div class="kpi-card"><div class="kpi-value">~10%</div><div class="kpi-label">Dịch lọc được thu hồi</div></div>
+                    <div class="kpi-card"><div class="kpi-value">2-3</div><div class="kpi-label">Lít/ngày - Tổng dịch về máu</div></div>
+                </div>
+                <div class="text-center mt-6">
+                    <button class="accordion-btn" onclick="toggleAccordion(this)">✨ Xem Ý Nghĩa Lâm Sàng</button>
+                    <div class="accordion-content text-left generated-content">
+                        <h3>Phù bạch huyết (Lymphedema)</h3>
+                        <p>Đây là tình trạng phù xảy ra do tắc nghẽn hoặc tổn thương hệ bạch huyết (bẩm sinh, sau phẫu thuật nạo hạch, nhiễm giun chỉ, xạ trị).</p>
+                        <ul>
+                            <li><strong>Sinh lý bệnh:</strong> Khi đường dẫn lưu bị chặn, protein bị ứ lại trong dịch kẽ. Nồng độ protein dịch kẽ tăng làm tăng áp suất keo tại đây, kéo thêm nước từ mao mạch ra ngoài.</li>
+                            <li><strong>Đặc điểm:</strong> Khác với phù thông thường, phù bạch huyết thường là phù cứng, không lõm khi ấn, và da có thể dày lên, xơ hóa theo thời gian.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <h2 class="section-title flex items-center justify-center"><span class="icon">🧠👁️</span>Phần 5: Những Thánh Địa Được Bảo Vệ</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Não và mắt được bảo vệ bởi các loại dịch chuyên biệt: Dịch não tủy (DNT) và Thủy dịch. Sự cân bằng trong sản xuất và hấp thu các dịch này là tối quan trọng.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <div>
+                        <h3 class="text-xl font-bold text-center mb-4 text-[#00A6A6]">Dịch Não Tủy (DNT)</h3>
+                        <div class="kpi-card mb-6"><div class="kpi-value text-[#00A6A6]">~130</div><div class="kpi-label">mmHg $H_2O$ - Áp suất DNT</div></div>
+                        <div class="chart-container h-[300px]"><canvas id="csfVsPlasmaChart"></canvas></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-center mb-4 text-[#772D8B]">Thủy Dịch & Nhãn Áp</h3>
+                        <div class="kpi-card mb-6"><div class="kpi-value text-[#772D8B]">12-20</div><div class="kpi-label">mmHg - Nhãn áp bình thường</div></div>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200"><h4 class="font-semibold text-center mb-2">Dòng chảy của thủy dịch</h4><div class="flex flex-col items-center space-y-2 text-sm"><div class="p-2 bg-purple-100 text-purple-800 rounded-md w-full text-center">1. Nếp thể mi (Sản xuất)</div><div class="text-xl text-[#772D8B]">↓</div><div class="p-2 bg-purple-100 text-purple-800 rounded-md w-full text-center">2. Hậu phòng → Qua đồng tử → Tiền phòng</div><div class="text-xl text-[#772D8B]">↓</div><div class="p-2 bg-purple-100 text-purple-800 rounded-md w-full text-center">3. Kênh Schlemm (Thoát lưu)</div></div></div>
+                    </div>
+                </div>
+                 <div class="text-center mt-6">
+                    <button class="accordion-btn" onclick="toggleAccordion(this)">✨ Xem Ý Nghĩa Lâm Sàng</button>
+                    <div class="accordion-content text-left generated-content">
+                        <h3>Bệnh lý Dịch Não Tủy và Thủy Dịch</h3>
+                        <ul>
+                            <li><strong>Não úng thủy (Hydrocephalus):</strong> Tình trạng tích tụ quá nhiều DNT trong não thất, gây tăng áp lực nội sọ. Cơ chế có thể do <strong>tắc nghẽn</strong> đường lưu thông (ví dụ u chèn ép cống Sylvius) hoặc do <strong>giảm hấp thu</strong> (ví dụ sau viêm màng não). Hậu quả là giãn não thất, chèn ép và tổn thương mô não.</li>
+                            <li><strong>Tăng nhãn áp (Glaucoma):</strong> Là nguyên nhân hàng đầu gây mù lòa không hồi phục. Áp suất trong mắt tăng cao, thường do <strong>cản trở sự thoát lưu</strong> của thủy dịch qua mạng lưới cột và kênh Schlemm. Áp suất cao chèn ép dây thần kinh thị giác và mạch máu, gây chết dần các tế bào thần kinh thị giác.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <h2 class="section-title flex items-center justify-center"><span class="icon">🩺</span>Ca Lâm Sàng Mẫu: Phù Do Suy Tim</h2>
+                <p class="text-center text-gray-600 mb-8 max-w-3xl mx-auto">Đây là một ví dụ về cách các nguyên tắc sinh lý dịch được áp dụng để giải thích các triệu chứng lâm sàng.</p>
+                <div class="text-left generated-content p-6 bg-gray-50 rounded-lg border border-gray-200">
+                    <h3>Bệnh cảnh</h3>
+                    <p>Bệnh nhân nam, 68 tuổi, nhập viện vì khó thở và phù hai chân tăng dần trong 2 tuần. Bệnh nhân thấy khó thở khi nằm đầu thấp, phải ngồi dậy để thở, và hay thức giấc về đêm vì ho và khó thở.</p>
+                    <h3>Tiền sử</h3>
+                    <p>Tăng huyết áp 10 năm, đái tháo đường type 2.</p>
+                    <h3>Khám lâm sàng</h3>
+                    <p>Tỉnh táo, thể trạng thừa cân. Tĩnh mạch cổ nổi. Phổi có ran ẩm ở hai đáy. Tim nhịp nhanh, có tiếng thổi tâm thu. Bụng mềm, gan to 3cm dưới bờ sườn. Phù mềm, ấn lõm hai chi dưới.</p>
+                    <h3>Giải thích sinh lý bệnh</h3>
+                    <p>Do chức năng co bóp của tim suy giảm, máu bị ứ lại ở tâm thất, sau đó ứ lên nhĩ và hệ thống tĩnh mạch. Ứ máu ở tuần hoàn hệ thống làm <strong>tăng áp lực thủy tĩnh</strong> trong các mao mạch ngoại biên, đẩy dịch ra khoang kẽ gây <strong>phù hai chân</strong> và <strong>gan to</strong>. Ứ máu ở tuần hoàn phổi làm tăng áp lực thủy tĩnh mao mạch phổi, đẩy dịch vào phế nang gây <strong>phù phổi</strong>, biểu hiện bằng khó thở.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-16 py-8 border-t border-gray-300 section-card">
+            <p class="font-semibold text-gray-700">Dữ liệu được biên soạn bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội.</p>
+            <p class="text-sm text-gray-500 mt-2">Infographic được tạo dựa trên tài liệu "Sinh Lý Các Dịch Cơ Thể - Y Hà Nội".</p>
+        </footer>
+    </div>
+
+<script>
+    // Chart drawing functions (same as before)
+    const energeticPlayfulPalette = ['#00A6A6', '#772D8B', '#F28F3B', '#F26A4B', '#A63446'];
+    const tooltipTitleCallback = { plugins: { tooltip: { callbacks: { title: function(tooltipItems) { const item = tooltipItems[0]; let label = item.chart.data.labels[item.dataIndex]; return Array.isArray(label) ? label.join(' ') : label; } } } } };
+    const bodyFluidCtx = document.getElementById('bodyFluidDistributionChart').getContext('2d');
+    new Chart(bodyFluidCtx, { type: 'doughnut', data: { labels: ['Dịch Nội Bào (2/3)', 'Dịch Ngoại Bào (1/3)'], datasets: [{ label: 'Phân bố dịch cơ thể', data: [28, 14], backgroundColor: [energeticPlayfulPalette[0], energeticPlayfulPalette[2]], borderColor: '#ffffff', borderWidth: 4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' }, title: { display: true, text: 'Phân Bố Tổng Lượng Dịch Cơ Thể (42L)', font: { size: 14 } }, ...tooltipTitleCallback.plugins }, cutout: '60%' } });
+    const ionCompositionCtx = document.getElementById('ionCompositionChart').getContext('2d');
+    new Chart(ionCompositionCtx, { type: 'bar', data: { labels: ['Na+', 'K+', 'Cl-', 'Protein'], datasets: [ { label: 'Dịch Nội Bào', data: [14, 140, 4, 16], backgroundColor: energeticPlayfulPalette[1], borderRadius: 4 }, { label: 'Dịch Ngoại Bào (Kẽ)', data: [139, 4, 108, 0.2], backgroundColor: energeticPlayfulPalette[0], borderRadius: 4 } ] }, options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: 'Nồng độ (mosm/L)' } } }, plugins: { title: { display: true, text: 'Thành Phần Ion Chính', font: { size: 14 } }, ...tooltipTitleCallback.plugins } } });
+    const plasmaProteinCtx = document.getElementById('plasmaProteinChart').getContext('2d');
+    new Chart(plasmaProteinCtx, { type: 'pie', data: { labels: ['Albumin', 'Globulin', 'Fibrinogen'], datasets: [{ label: 'Thành phần Protein Huyết tương', data: [60, 35, 5], backgroundColor: [energeticPlayfulPalette[2], energeticPlayfulPalette[3], energeticPlayfulPalette[4]], borderColor: '#ffffff', borderWidth: 4 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'top' }, title: { display: true, text: 'Tỷ Lệ Protein Huyết Tương', font: { size: 14 } }, ...tooltipTitleCallback.plugins } } });
+    const csfVsPlasmaCtx = document.getElementById('csfVsPlasmaChart').getContext('2d');
+    new Chart(csfVsPlasmaCtx, { type: 'bar', data: { labels: ['Protein (g/dL)', 'Glucose (mg/dL)', 'Cl- (mEq/L)', 'K+ (mEq/L)'], datasets: [ { label: 'Huyết tương', data: [7, 90, 103, 4.5], backgroundColor: energeticPlayfulPalette[3], borderRadius: 4 }, { label: 'Dịch Não Tủy', data: [0.03, 60, 124, 2.5], backgroundColor: energeticPlayfulPalette[0], borderRadius: 4 } ] }, options: { responsive: true, maintainAspectRatio: false, plugins: { title: { display: true, text: 'So Sánh DNT và Huyết Tương', font: { size: 14 } }, legend: { position: 'bottom' }, ...tooltipTitleCallback.plugins }, scales: { y: { type: 'logarithmic', title: { display: true, text: 'Nồng độ (Thang Log)' } } } } });
+
+    // Accordion functionality
+    function toggleAccordion(button) {
+        const content = button.nextElementSibling;
+        button.textContent = content.classList.contains('show') ? '✨ Xem Ý Nghĩa Lâm Sàng' : '✨ Thu Gọn';
+        content.classList.toggle('show');
+    }
+
+    // Scroll animation
+    const animatedElements = document.querySelectorAll('.section-card');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    animatedElements.forEach(el => {
+        observer.observe(el);
+    });
+
+</script>
+
+</body>
+</html>
